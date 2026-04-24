@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Users: only the backend service account reads/writes via Admin SDK.
+    // Direct client access is blocked entirely.
+    match /users/{email} {
+      allow read, write: if false;
+    }
+
+    // Settings (networking toggle): read-only for clients.
+    // Only the backend service account writes via Admin SDK.
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Interests: backend-only writes. No direct client access.
+    match /interests/{interestId} {
+      allow read, write: if false;
+    }
+
+    // Matches: backend-only writes. No direct client access.
+    match /matches/{matchId} {
+      allow read, write: if false;
+    }
+
+    // Legacy attendees collection (no longer used for new registrations).
+    match /attendees/{attendeeId} {
+      allow read:   if true;
+      allow create: if validAttendee(request.resource.data);
+      allow update: if request.resource.data.keys().hasOnly(["status"]) &&
+                       request.resource.data.status in ["available", "busy", "connected"];
+      allow delete: if false;
+    }
+
+    function validAttendee(data) {
+      return data.keys().hasAll(["name", "role", "company", "stage", "focus", "looking"]) &&
+             data.role in ["investor", "founder"] &&
+             data.name is string && data.name.size() > 0 &&
+             data.name.size() < 100;
+    }
+  }
+}

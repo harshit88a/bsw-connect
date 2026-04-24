@@ -1,0 +1,38 @@
+# Frontend dependencies and build output
+bsw-connect/frontend/node_modules/
+bsw-connect/frontend/dist/
+bsw-connect/frontend/dist-ssr/
+
+# Environment files (contain secrets — copy from .env.production.example)
+bsw-connect/frontend/.env.local
+bsw-connect/frontend/.env.production
+
+# Python
+bsw-connect/backend/venv/
+bsw-connect/backend/__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Editor and OS
+.DS_Store
+.vscode/
+.idea/
+*.suo
+*.sw?
+
+# Logs
+*.log
+npm-debug.log*
+
+# Internal notes
+BUG_FIXES.md
+FEATURE_UPDATES.md
+START_HERE.md
+QUICK_START.md
+URL_ROUTING.md
+ARCHITECTURE.md
+GCP_DEPLOYMENT_GUIDE.md
+DEPLOYMENT_CHECKLIST.md
+.claude/
+deploy.sh
